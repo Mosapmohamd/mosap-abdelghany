@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://mosap-abdelghany.vercel.app";
 const SITE_TITLE = "Mosap Abdel-Ghany - AI Engineer | LLM Systems, RAG & Agentic AI";
 const SITE_DESCRIPTION =
-  "Portfolio of Mosap Abdel-Ghany, an AI Engineer specializing in production LLM systems, Retrieval-Augmented Generation (RAG), and agentic AI. Featuring Eliara, a multi-tenant AI analytics platform with Text-to-SQL and hybrid semantic retrieval, plus additional full-stack AI projects.";
+  "Portfolio of Mosap Abdel-Ghany, an AI Engineer specializing in production LLM systems, Retrieval-Augmented Generation (RAG), and agentic AI. Featuring case studies on Eliara (a multi-tenant AI analytics platform with Text-to-SQL and hybrid semantic retrieval), CarFlex (a used-car pricing agent), and Sola POS (a commercial desktop point-of-sale system).";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

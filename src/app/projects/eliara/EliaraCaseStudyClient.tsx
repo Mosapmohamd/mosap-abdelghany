@@ -6,6 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Shield, CheckCircle2 } from "lucide-react";
+import { ProductView } from "@/components/case-study/ProductView";
+import { ViewToggle, type CaseStudyView } from "@/components/case-study/ViewToggle";
+import { ELIARA_PRODUCT } from "@/lib/case-studies/eliara";
 
 const SECTIONS = [
   { id: "overview", label: "Overview" },
@@ -205,6 +208,7 @@ const DECISIONS = [
 
 export default function EliaraCaseStudyClient() {
   const [activeSection, setActiveSection] = useState("overview");
+  const [view, setView] = useState<CaseStudyView>("technical");
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -235,14 +239,16 @@ export default function EliaraCaseStudyClient() {
       {/* Header */}
       <div className="border-b sticky top-0 z-40 bg-background/95 backdrop-blur">
         <div className="container mx-auto px-4 py-4">
-          <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-4">
+          <Link href="/#featured-work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-4">
             <ArrowLeft className="h-4 w-4" />
             Back to portfolio
           </Link>
-          <Badge className="mb-2 gradient-bg text-white border-0 w-fit">Featured Engineering Case Study</Badge>
+          <Badge className="mb-2 gradient-bg text-white border-0 w-fit">Featured Case Study · Technical + Product</Badge>
           <h1 className="text-3xl md:text-5xl font-bold">Eliara</h1>
           <p className="text-lg text-muted-foreground mt-1">Enterprise AI System for Natural Language Data Access</p>
+          <ViewToggle view={view} onChange={setView} />
         </div>
+        {view === "technical" && (
         <div className="border-t overflow-x-auto">
           <div className="container mx-auto px-4 flex gap-1 py-2 min-w-max">
             {SECTIONS.map((section) => (
@@ -258,8 +264,30 @@ export default function EliaraCaseStudyClient() {
             ))}
           </div>
         </div>
+        )}
       </div>
 
+      {view === "product" ? (
+        <div className="container mx-auto px-4 max-w-4xl py-12 space-y-16">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
+            {ELIARA_PRODUCT.outcomes.map((m) => (
+              <div key={m.label}>
+                <div className="text-2xl md:text-3xl font-bold text-primary">{m.value}</div>
+                <div className="text-xs text-muted-foreground">{m.label}</div>
+              </div>
+            ))}
+          </div>
+          <ProductView data={ELIARA_PRODUCT} />
+          <div className="pt-4">
+            <Button variant="outline" asChild>
+              <Link href="/#featured-work">
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Back to all case studies
+              </Link>
+            </Button>
+          </div>
+        </div>
+      ) : (
       <div ref={scrollRef} className="container mx-auto px-4 max-w-4xl py-12 space-y-16">
         {/* Metrics */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
@@ -467,13 +495,14 @@ export default function EliaraCaseStudyClient() {
 
         <div className="pt-4">
           <Button variant="outline" asChild>
-            <Link href="/#projects">
+            <Link href="/#featured-work">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to all projects
+              Back to all case studies
             </Link>
           </Button>
         </div>
       </div>
+      )}
     </div>
   );
 }
