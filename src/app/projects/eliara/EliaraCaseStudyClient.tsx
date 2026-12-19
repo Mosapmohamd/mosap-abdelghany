@@ -212,6 +212,10 @@ export default function EliaraCaseStudyClient() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (window.location.hash === "#product") setView("product");
+  }, []);
+
+  useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY + 160;
       for (const section of SECTIONS) {
@@ -239,11 +243,11 @@ export default function EliaraCaseStudyClient() {
       {/* Header */}
       <div className="border-b sticky top-0 z-40 bg-background/95 backdrop-blur">
         <div className="container mx-auto px-4 py-4">
-          <Link href="/#featured-work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-4">
+          <Link href="/#case-studies" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-4">
             <ArrowLeft className="h-4 w-4" />
             Back to portfolio
           </Link>
-          <Badge className="mb-2 gradient-bg text-white border-0 w-fit">Featured Case Study · Technical + Product</Badge>
+          <p className="font-mono text-sm text-primary mb-2">Featured Case Study · Technical + Product</p>
           <h1 className="text-3xl md:text-5xl font-bold">Eliara</h1>
           <p className="text-lg text-muted-foreground mt-1">Enterprise AI System for Natural Language Data Access</p>
           <ViewToggle view={view} onChange={setView} />
@@ -280,7 +284,7 @@ export default function EliaraCaseStudyClient() {
           <ProductView data={ELIARA_PRODUCT} />
           <div className="pt-4">
             <Button variant="outline" asChild>
-              <Link href="/#featured-work">
+              <Link href="/#case-studies">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Back to all case studies
               </Link>
@@ -495,7 +499,7 @@ export default function EliaraCaseStudyClient() {
 
         <div className="pt-4">
           <Button variant="outline" asChild>
-            <Link href="/#featured-work">
+            <Link href="/#case-studies">
               <ArrowLeft className="mr-2 h-4 w-4" />
               Back to all case studies
             </Link>
