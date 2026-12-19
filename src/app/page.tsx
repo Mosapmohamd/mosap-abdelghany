@@ -117,42 +117,82 @@ export default function Portfolio() {
 
   const skillGroups = [
     {
-      category: "LLM Systems",
-      items: ["LLM Orchestration", "Prompt Engineering", "Structured Outputs", "Model Integration"],
+      category: "LLM & Agentic AI",
+      items: ["LLM Applications", "Agentic AI", "LangChain", "LangGraph", "MCP", "LLM Orchestration", "Prompt Engineering", "Text-to-SQL", "LLM-as-a-Judge", "Human-in-the-Loop"],
     },
     {
-      category: "Retrieval Systems",
-      items: ["RAG", "Vector Search", "Hybrid Retrieval", "Embeddings", "BM25"],
+      category: "RAG & Retrieval",
+      items: ["RAG", "RAG Evaluation", "Embeddings", "Semantic Search", "Hybrid Search (BM25 + Vector, RRF)", "Qdrant", "ChromaDB"],
     },
     {
-      category: "Agentic Systems",
-      items: ["Agent Workflows", "Tool Use", "State Management"],
+      category: "LLM Providers",
+      items: ["Anthropic Claude API", "Groq", "Ollama", "Hugging Face", "sentence-transformers"],
     },
     {
-      category: "Backend & Infrastructure",
-      items: ["Python", "FastAPI", "SQL", "PostgreSQL", "SQLite", "Firebase/Firestore", "Docker", "REST APIs", "Automated Testing"],
+      category: "Backend & Systems",
+      items: ["FastAPI", "SQLAlchemy", "REST APIs", "Async Python", "SSE Streaming", "Multi-Tenant Architecture", "sqlglot", "pytest"],
     },
     {
-      category: "Data & ML",
-      items: ["Machine Learning", "Deep Learning", "NLP", "Scikit-learn", "PyTorch", "TensorFlow"],
+      category: "Databases & Infrastructure",
+      items: ["PostgreSQL", "Supabase", "SQL Server", "SQLite", "Docker", "Git", "GitHub Actions", "Playwright", "Streamlit"],
+    },
+    {
+      category: "Machine Learning & NLP",
+      items: ["Scikit-learn", "PyTorch", "TensorFlow", "XGBoost", "LightGBM", "BERT"],
+    },
+    {
+      category: "Programming",
+      items: ["Python (Pandas, NumPy)", "SQL", "TypeScript"],
+    },
+    {
+      category: "Frontend & Desktop",
+      items: ["React", "Next.js", "Vite", "Tailwind CSS", "Electron"],
     },
   ];
 
   // Tier 2 — strong supporting projects
-  const strongProjects = [
+  const strongProjects: {
+    title: string;
+    badges: string[];
+    description: string;
+    technologies: string[];
+    github?: string;
+    caseStudy?: string;
+  }[] = [
+    {
+      title: "Sola POS — Commercial Desktop POS System",
+      badges: ["Freelance Project", "Live at Client"],
+      description: "Commercial desktop POS for restaurants and cafés with an Electron, React, and TypeScript frontend and a FastAPI and PostgreSQL backend in a Clean Architecture monorepo. Delivers the full order lifecycle, multi-method payments, cash shifts, role-based access, and sales and staff reporting, with PostgreSQL and the backend bundled into a self-contained, Docker-free install.",
+      technologies: ["Electron", "React", "TypeScript", "FastAPI", "PostgreSQL", "Clean Architecture"],
+      github: "https://github.com/Mosapmohamd/Sola",
+      caseStudy: "/projects/sola-pos",
+    },
+    {
+      title: "NTI ChatBot — Bilingual RAG Assistant",
+      badges: ["NTI Hire Ready", "5-Person Team"],
+      description: "Built the grounded generation layer of an Arabic/English chatbot for nti.sci.eg that answers from official NTI sources with enforced citations, refuses uncovered topics, and replies in the question's language. Integrated the team's hybrid retriever (BGE-M3 on Qdrant + BM25 with RRF) for a Hit@5 of 0.92 on 112 queries, and built a 140-item eval set that cut false refusals from 35% to 5% on the dev set.",
+      technologies: ["RAG", "Qdrant", "BGE-M3", "BM25", "Groq", "Ollama"],
+    },
     {
       title: "Pathora — AI-Powered Career Assessment Platform",
       badges: ["Graduation Project", "Team Lead"],
-      description: "Led a 5-person team building an LLM-integrated AI product for CV/JD analysis, job-title prediction, personalized assessment generation, and course recommendations. Implemented a dual-provider LLM architecture — Ollama for local inference, Hugging Face Inference API as a switchable alternative — tuned for constrained hardware, plus an LLM tracing system for cross-stack debugging.",
-      technologies: ["LLM Integration", "Dual-Provider Architecture", "Ollama", "Hugging Face Inference API", "LLM Tracing"],
+      description: "Led a 9-person team building a full-stack platform for CV/JD-based job-title prediction, personalized exam generation, and course recommendations. Designed a dual-provider LLM layer (local Ollama or Hugging Face Inference API, switchable by one flag) tuned for 4GB VRAM, plus an LLM call-tracing system for cross-stack debugging.",
+      technologies: ["FastAPI", "React 19", "Ollama", "Hugging Face Inference API", "LLM Tracing"],
       github: "https://github.com/Mosapmohamd/Pathora",
     },
     {
-      title: "Sola POS — Commercial Desktop POS System",
-      badges: ["Freelance Project"],
-      description: "Production-ready desktop Point of Sale application for restaurants and cafés. Electron + React + TypeScript frontend and FastAPI + PostgreSQL backend, structured as a Clean Architecture monorepo with role-based access, reporting, and CI. Covers the full order lifecycle, multi-method payments, and cash-shift management, with a self-contained deployment requiring no setup on the end user's machine.",
-      technologies: ["Electron", "React", "TypeScript", "FastAPI", "PostgreSQL", "Clean Architecture"],
-      github: "https://github.com/Mosapmohamd/Sola",
+      title: "AI Technical Writing Agent",
+      badges: ["Personal Project"],
+      description: "A LangGraph writer-judge loop on local Ollama that scores drafts with Pydantic structured outputs and revises them, with a human approval gate built on LangGraph interrupt() and MemorySaver checkpoints, shipped as a Streamlit app and CLI.",
+      technologies: ["LangGraph", "LLM-as-a-Judge", "Human-in-the-Loop", "Ollama", "Streamlit"],
+      github: "https://github.com/Mosapmohamd/ai-technical-writing-agent",
+    },
+    {
+      title: "Course Training Skills — Claude Skills Plugin",
+      badges: ["Open Source", "Personal Project"],
+      description: "A Claude Skills / Claude Code plugin that turns course requirements into a full training package: plan, timed agendas, activities, exercises, Jupyter notebooks, HTML/PPTX slides, assessments, and an instructor guide, in Arabic (RTL) and English with an automated consistency review.",
+      technologies: ["Claude Skills", "Claude Code", "Arabic RTL", "Jupyter", "PPTX"],
+      github: "https://github.com/Mosapmohamd/course-training-skills",
     },
   ];
 
@@ -173,6 +213,11 @@ export default function Portfolio() {
   ];
 
   const certifications = [
+    { name: "AI Agents & LLM Engineering (7 courses: Agent Architecture, MCP, LangChain, LangGraph, Pinecone)", issuer: "365 Data Science", year: "2026", id: "", date: "November 2026", priority: 1 },
+    { name: "Top 20 of 10,000+ trainees, Machine Learning Summer Training (Score: 100%)", issuer: "NTI", year: "2025", id: "", date: "September 2025", priority: 1 },
+    { name: "Getting Started with Deep Learning", issuer: "NVIDIA", year: "2025", id: "", date: "September 2025", priority: 2 },
+    { name: "Digitopia, AI & Software Track: Completed Stage 2", issuer: "Ministry of Communications and IT (MCIT)", year: "2025", id: "", date: "2025", priority: 2 },
+    { name: "Deployment of ML Models; Deep Learning for Computer Vision", issuer: "ITI Mahara-Tech", year: "2025", id: "", date: "September 2024 – June 2025", priority: 2 },
     { name: "Digital Egypt Pioneers Program - Data Scientist", issuer: "DEPI", year: "2025", id: "DEPI Certificate", date: "November to May 2025", duration: "6 Months", priority: 1 },
     { name: "Machine Learning Course", issuer: "MLANG", year: "2024", id: "LLbRxQea11", date: "September 23, 2024", duration: "10 Hours", priority: 1 },
     { name: "Applied Deep Learning", issuer: "MLANG", year: "2025", id: "JACOy6OHbP", date: "June 19, 2025", duration: "2 Hours 50 Minutes", priority: 1 },
@@ -197,24 +242,37 @@ export default function Portfolio() {
 
   const timeline = [
     {
-      title: "AI Engineer",
-      org: "Core Business Solutions",
-      period: "November 2025 – September 2026",
-      description: "Architected and built production AI systems for enterprise business analytics, focusing on LLM orchestration, constrained Text-to-SQL, semantic retrieval, and agentic workflows.",
+      title: "Freelance Full-Stack Developer",
+      org: "Self-Employed · ecobel-eg.com",
+      period: "2024 – Present",
+      description: "Building and running live client products end to end, from storefront to database.",
       bullets: [
-        "Built a multi-tenant AI analytics platform over a 3.9GB enterprise database (378 tables, 464 views)",
-        "Designed a two-model architecture separating LLM orchestration from constrained SQL generation",
-        "Implemented layered safety using read-only restrictions and AST-based SQL validation",
-        "Developed hybrid BM25 + vector retrieval achieving 100% top-3 accuracy on a 90-question benchmark",
-        "Productionized with Docker, monitoring, audit logging, automated backups, and 400+ automated tests",
+        "Built and run EcoBel's live Arabic-first (RTL) e-commerce store and staff accounting system: a Next.js 16 / React 19 storefront and a React admin, backed by two FastAPI services sharing one production Supabase PostgreSQL database",
+        "Delivered catalog, search, cart, checkout, coupons, shipping, and order management, with prices, stock, and coupons computed server-side",
+        "Manage schema changes and backups for the live database, with automated tests, type checks, and linting in both repos",
+        "Built and deployed Sola POS, a commercial desktop point-of-sale system for a restaurant and café",
       ],
       current: true,
+    },
+    {
+      title: "AI Engineer",
+      org: "Core Business Solutions (CBS)",
+      period: "November 2025 – September 2026",
+      description: "Built production AI systems for pricing and enterprise business analytics, focusing on LLM orchestration, constrained Text-to-SQL, semantic retrieval, and agentic workflows.",
+      bullets: [
+        "Built CarFlex, a used-car pricing agent that pulls listings from AutoTrader.ca and Kijiji and prices them with a LightGBM model: 93% price accuracy, 80% of pricing work automated, pricing team cut from 5 people to 1",
+        "Architected Eliara, a multi-tenant AI analytics platform over a 3.9GB SAP Business One database (378 tables, 464 views) for two client companies, with isolated data, caches, and audit trails",
+        "Designed a two-model architecture (Claude Sonnet orchestrator, Claude Haiku SQL generator) behind a sqlglot AST validator and read-only safeguards, reducing unsafe and malformed SQL execution by ~67%",
+        "Built hybrid retrieval (bge embeddings + BM25 with RRF) reaching 100% top-3 accuracy on a 90-question benchmark, plus agentic reasoning and real-time SSE streaming",
+        "Deployed with Docker, backups, health monitoring, and audit logging, backed by 390+ tests covering security and isolation",
+      ],
+      current: false,
     },
     {
       title: "Python Instructor",
       org: "TM Academy",
       period: "November 2024 – November 2025",
-      description: "Taught Python fundamentals and translated technical concepts into clear explanations, mentoring learners through practical programming projects.",
+      description: "Delivered a structured Python curriculum from fundamentals through object-oriented programming and file handling, with hands-on projects, assessments, and individual mentoring.",
       bullets: [],
       current: false,
     },
@@ -225,27 +283,34 @@ export default function Portfolio() {
       title: "Python Instructor",
       org: "TM Academy",
       period: "November 2024 – November 2025",
-      description: "Delivered a structured Python curriculum from fundamentals through practical projects, translating technical concepts into clear, understandable explanations.",
+      description: "Delivered a structured Python curriculum from fundamentals through OOP and file handling, contributing to 1,500+ learners trained across TM Academy and RTC.",
     },
     {
       title: "AI & Machine Learning Instructor",
-      org: "RTC",
+      org: "Resala Training Center (RTC)",
       period: "July 2024 – Present",
-      description: "Mentored students in ML techniques using Python and relevant libraries, fostering a collaborative learning environment through regular Q&A sessions and constructive feedback.",
+      description: "Mentored students in applied ML with Python, Scikit-learn, and Pandas through Q&A sessions and structured feedback.",
     },
     {
-      title: "OC Team Leader",
-      org: "RTC",
-      period: "March 2024 – Present",
-      description: "Led team monitoring and progress tracking, developing team-leadership and coordination experience alongside technical work.",
+      title: "Branch Board Member",
+      org: "Resala Training Center (RTC), Nasr City",
+      period: "January 2026 – Present",
+      description: "Help lead a ~100-volunteer branch on a 7-member board (8–10 courses a month), handle partnership requests, and lead the build of the RTC Management System (volunteers, courses, attendance, evaluations) on Google Workspace.",
+    },
+    {
+      title: "Organizing Committee (OC) Team Leader",
+      org: "Resala Training Center (RTC)",
+      period: "March 2024 – December 2025",
+      description: "Led a 25-member organizing team, tracking learner progress and coordinating interventions to keep milestones on schedule.",
     },
   ];
 
   const training = [
-    { title: "Generative AI", issuer: "DEPI", period: "November 2025 – July 2026" },
-    { title: "AI for Business", issuer: "NTI", period: "October – December 2025" },
-    { title: "Machine Learning", issuer: "NTI", period: "August – September 2025" },
-    { title: "Data Science", issuer: "DEPI", period: "October 2024 – May 2025" },
+    { title: "Agentic AI Developer Trainee (294 hours)", issuer: "NTI Hire Ready · RAG, tool calling, LangGraph, MCP, multi-agent", period: "October 2026 – Present" },
+    { title: "Generative AI Trainee", issuer: "DEPI · LLMs, RAG pipelines, fine-tuning", period: "November 2025 – July 2026" },
+    { title: "AI for Business (120 hours)", issuer: "NTI", period: "October – December 2025" },
+    { title: "Machine Learning Summer Training (120 hours)", issuer: "NTI · Top 20 of 10,000+ trainees", period: "August – September 2025" },
+    { title: "Data Science Trainee", issuer: "DEPI", period: "October 2024 – May 2025" },
   ];
 
   return (
@@ -353,8 +418,8 @@ export default function Portfolio() {
                   <ChevronRight className="ml-2 h-4 w-4" />
                 </Button>
                 <Button size="lg" variant="outline" asChild className="px-8">
-                  <Link href="/projects/eliara">
-                    View Eliara Case Study
+                  <Link href="/#featured-work">
+                    View Case Studies
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -387,9 +452,9 @@ export default function Portfolio() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div>
-              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Current Role</div>
-              <div className="font-semibold">AI Engineer</div>
-              <div className="text-sm text-muted-foreground">Core Business Solutions</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Status</div>
+              <div className="font-semibold">Open to AI Engineer roles</div>
+              <div className="text-sm text-muted-foreground">1+ year building production LLM systems</div>
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Specialization</div>
@@ -403,8 +468,8 @@ export default function Portfolio() {
             </div>
             <div>
               <div className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Selected Result</div>
-              <div className="font-semibold">100% Top-3 Retrieval</div>
-              <div className="text-sm text-muted-foreground">Eliara, 90-question benchmark</div>
+              <div className="font-semibold">93% Price Accuracy</div>
+              <div className="text-sm text-muted-foreground">CarFlex · 80% of pricing work automated</div>
             </div>
           </div>
         </div>
@@ -424,6 +489,10 @@ export default function Portfolio() {
               My background across machine learning, NLP, and backend engineering helps me approach AI products as
               complete systems — retrieval quality, validation layers, observability, testing, and deployment —
               rather than isolated models.
+            </p>
+            <p className="text-muted-foreground leading-relaxed mt-4">
+              I've led a 9-person AI project team and trained 1,500+ learners, so I'm as comfortable explaining
+              a system's trade-offs and the product decisions behind it as I am building it.
             </p>
           </div>
         </div>
@@ -469,11 +538,11 @@ export default function Portfolio() {
         </div>
       </section>
 
-      {/* Featured Work — Eliara, full-width, dominant */}
+      {/* Featured Work — three case studies, Eliara dominant */}
       <section id="featured-work" className="py-20">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
-            <div className="text-xs font-semibold tracking-wider text-primary mb-3 text-center">FEATURED ENGINEERING CASE STUDY</div>
+            <div className="text-xs font-semibold tracking-wider text-primary mb-3 text-center">FEATURED CASE STUDIES · TECHNICAL + PRODUCT</div>
             <Card className="border-2 border-primary shadow-xl overflow-hidden">
               <CardContent className="p-8 md:p-12">
                 <h2 className="text-3xl md:text-4xl font-bold mb-2">Eliara</h2>
@@ -518,6 +587,68 @@ export default function Portfolio() {
                 </div>
               </CardContent>
             </Card>
+
+            <div className="grid md:grid-cols-2 gap-8 mt-8">
+              {[
+                {
+                  name: "CarFlex",
+                  subtitle: "Used-Car Price Estimation Agent",
+                  description:
+                    "An agent that collects listings from AutoTrader.ca and Kijiji and prices them with a LightGBM model, replacing a 24/7 manual pricing operation.",
+                  metrics: [
+                    { value: "93%", label: "Price accuracy" },
+                    { value: "80%", label: "Work automated" },
+                    { value: "5 → 1", label: "People per shift" },
+                  ],
+                  tags: ["LightGBM", "Web Scraping", "FastAPI"],
+                  href: "/projects/carflex",
+                },
+                {
+                  name: "Sola POS",
+                  subtitle: "Desktop Point-of-Sale for Restaurants and Cafés",
+                  description:
+                    "A commercial POS with a cashier-first interface, manager analytics, and cash controls, installed as one self-contained app with no Docker.",
+                  metrics: [
+                    { value: "3", label: "Cashiers" },
+                    { value: "4", label: "Payment methods" },
+                    { value: "Live", label: "At the client" },
+                  ],
+                  tags: ["Electron", "React", "FastAPI", "PostgreSQL"],
+                  href: "/projects/sola-pos",
+                },
+              ].map((study) => (
+                <Card key={study.name} className="h-full hover:shadow-lg transition-shadow duration-300">
+                  <CardContent className="p-8 flex flex-col h-full">
+                    <h3 className="text-2xl font-bold mb-1">{study.name}</h3>
+                    <p className="text-sm text-muted-foreground mb-4">{study.subtitle}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-6">{study.description}</p>
+                    <div className="grid grid-cols-3 gap-4 mb-6">
+                      {study.metrics.map((m) => (
+                        <div key={m.label}>
+                          <div className="text-lg font-bold text-primary">{m.value}</div>
+                          <div className="text-xs text-muted-foreground">{m.label}</div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {study.tags.map((tag) => (
+                        <Badge key={tag} variant="secondary" className="text-xs">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                    <div className="mt-auto">
+                      <Button asChild className="w-full">
+                        <Link href={study.href}>
+                          Read Case Study
+                          <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -589,10 +720,22 @@ export default function Portfolio() {
                         </Badge>
                       ))}
                     </div>
-                    <Button variant="outline" size="sm" onClick={() => window.open(project.github, "_blank")} className="w-full">
-                      <Github className="mr-2 h-4 w-4" />
-                      View on GitHub
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      {project.caseStudy && (
+                        <Button size="sm" asChild className="flex-1">
+                          <Link href={project.caseStudy}>
+                            Read Case Study
+                            <ArrowRight className="ml-2 h-4 w-4" />
+                          </Link>
+                        </Button>
+                      )}
+                      {project.github && (
+                        <Button variant="outline" size="sm" onClick={() => window.open(project.github, "_blank")} className="flex-1">
+                          <Github className="mr-2 h-4 w-4" />
+                          View on GitHub
+                        </Button>
+                      )}
+                    </div>
                   </CardContent>
                 </Card>
               ))}
@@ -696,7 +839,7 @@ export default function Portfolio() {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-lg">B.Sc. in Artificial Intelligence</CardTitle>
-                  <CardDescription>Helwan International Technological University</CardDescription>
+                  <CardDescription>Helwan International Technology University (HITU)</CardDescription>
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Calendar className="h-4 w-4" />
                     2022 – 2026 · Graduated
@@ -709,7 +852,7 @@ export default function Portfolio() {
                   <Separator className="mb-4" />
                   <div className="text-sm font-medium mb-1">Graduation Project</div>
                   <div className="text-sm text-muted-foreground mb-2">Pathora — AI-Powered Career Assessment Platform</div>
-                  <Badge variant="outline">Role: Team Lead</Badge>
+                  <Badge variant="outline">Role: Team Lead · 9-person team</Badge>
                 </CardContent>
               </Card>
             </div>
@@ -758,9 +901,11 @@ export default function Portfolio() {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-2">
-                      <Badge variant="outline" className="text-xs">
-                        ID: {cert.id}
-                      </Badge>
+                      {cert.id && (
+                        <Badge variant="outline" className="text-xs">
+                          ID: {cert.id}
+                        </Badge>
+                      )}
                       <Badge variant="secondary" className="text-xs">
                         {cert.year}
                       </Badge>
@@ -801,9 +946,11 @@ export default function Portfolio() {
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-1">
-                          <Badge variant="outline" className="text-xs">
-                            ID: {cert.id}
-                          </Badge>
+                          {cert.id && (
+                            <Badge variant="outline" className="text-xs">
+                              ID: {cert.id}
+                            </Badge>
+                          )}
                           <Badge variant="secondary" className="text-xs">
                             {cert.year}
                           </Badge>
